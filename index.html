@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catálogo interactivo de productos que he desarrollado para la asignatura M04 de 1º de ASIR.">
+  <title>InfoTech Catálogo | Práctica M04</title>
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="./js/main.js" defer></script>
+</head>
+<body>
+
+  <header class="cabecera-principal">
+    <div class="contenedor-cabecera">
+      <div class="marca-sitio">
+        <img src="./assets/logo.svg" alt="Logotipo de InfoTech Catálogo" width="48" height="48">
+        <div>
+          <h1>InfoTech Catálogo</h1>
+          <p class="subtitulo-web">Buscador y comparador de productos</p>
+        </div>
+      </div>
+
+      <div class="controles-accesibilidad" aria-label="Opciones de visualización">
+        <button type="button" id="btn-fuente-menos" class="btn-secundario" aria-label="Reducir tamaño de letra">A-</button>
+        <button type="button" id="btn-fuente-mas" class="btn-secundario" aria-label="Aumentar tamaño de letra">A+</button>
+        <button type="button" id="btn-tema" class="btn-secundario" aria-pressed="false">Modo Oscuro</button>
+      </div>
+    </div>
+
+    <nav class="navegacion-principal" aria-label="Menú principal">
+      <ul>
+        <li><a href="#catalogo" class="enlace-nav activo">Catálogo</a></li>
+        <li><a href="#comparativa" class="enlace-nav">Tabla de Datos</a></li>
+        <li><a href="#sugerencias" class="enlace-nav">Añadir Producto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="contenido-principal">
+
+    <section id="catalogo" class="seccion-bloque">
+      <div class="encabezado-seccion">
+        <h2>Catálogo de Productos en Tiempo Real</h2>
+        <p>En esta sección muestro los artículos que obtengo desde una API pública gratuita. He incluido un buscador por nombre y un filtro por categoría para encontrar productos sin recargar la página.</p>
+      </div>
+
+      <div class="barra-filtros">
+        <div class="grupo-filtro">
+          <label for="buscador-texto">Buscar por nombre:</label>
+          <input type="search" id="buscador-texto" placeholder="Ej. Essence, Mascara, Bed..." autocomplete="off">
+        </div>
+
+        <div class="grupo-filtro">
+          <label for="filtro-categoria">Filtrar por categoría:</label>
+          <select id="filtro-categoria">
+            <option value="todas">Todas las categorías</option>
+          </select>
+        </div>
+
+        <p id="contador-resultados" class="texto-contador" aria-live="polite">Cargando productos...</p>
+      </div>
+
+      <div id="estado-api" class="estado-mensaje" role="status" aria-live="polite"></div>
+
+      <div id="lista-productos" class="rejilla-productos"></div>
+    </section>
+
+    <section id="comparativa" class="seccion-bloque">
+      <div class="cabecera-colapsable">
+        <div>
+          <h2>Resumen Tabular de Stock y Precios</h2>
+          <p>En esta tabla he organizado los datos principales de los primeros productos del catálogo.</p>
+        </div>
+        <button type="button" id="btn-colapsar" class="btn-primario" aria-expanded="true" aria-controls="panel-tabla">
+          Ocultar Tabla
+        </button>
+      </div>
+
+      <div id="panel-tabla" class="contenido-colapsable">
+        <div class="contenedor-tabla">
+          <table>
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Categoría</th>
+                <th>Valoración</th>
+                <th>Stock</th>
+                <th>Precio</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-tabla">
+              <tr>
+                <td colspan="5">Esperando datos de la API...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="sugerencias" class="seccion-bloque">
+      <div class="encabezado-seccion">
+        <h2>Registrar Nuevo Artículo en la Lista</h2>
+        <p>He creado este formulario para poder añadir un producto nuevo directamente a la lista actual del catálogo.</p>
+      </div>
+
+      <form id="form-producto" class="formulario-web" novalidate>
+        <div class="grupo-campo">
+          <label for="campo-titulo">Nombre del producto *</label>
+          <input type="text" id="campo-titulo" name="titulo" required minlength="3" placeholder="Ej. Teclado Mecánico">
+          <span class="ayuda-error">Debes escribir al menos 3 caracteres.</span>
+        </div>
+
+        <div class="grupo-campo">
+          <label for="campo-categoria">Categoría del artículo *</label>
+          <select id="campo-categoria" name="categoria" required>
+            <option value="">Selecciona una categoría...</option>
+            <option value="tecnologia">Tecnología</option>
+            <option value="hogar">Hogar</option>
+            <option value="accesorios">Accesorios</option>
+            <option value="otros">Otros</option>
+          </select>
+          <span class="ayuda-error">Tienes que elegir una categoría del desplegable.</span>
+        </div>
+
+        <div class="grupo-campo">
+          <label for="campo-precio">Precio estimado (€) *</label>
+          <input type="number" id="campo-precio" name="precio" required min="1" max="9999" step="0.01" placeholder="Ej. 49.99">
+          <span class="ayuda-error">Introduce un precio entre 1 y 9999 €.</span>
+        </div>
+
+        <div class="grupo-campo">
+          <label for="campo-email">Correo de contacto *</label>
+          <input type="email" id="campo-email" name="email" required placeholder="alumno@ejemplo.com">
+          <span class="ayuda-error">Introduce un correo electrónico válido.</span>
+        </div>
+
+        <button type="submit" id="btn-enviar" class="btn-primario">Añadir al Catálogo</button>
+        <p id="mensaje-formulario" class="feedback-form" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="pie-pagina">
+    <p>Práctica realizada por mí para el módulo M04 (Lenguajes de Marcas y Sistemas de Gestión de Información) - 1º de ASIR.</p>
+    <p>Datos obtenidos mediante la API pública <a href="https://dummyjson.com/" target="_blank" rel="noopener noreferrer">DummyJSON</a>.</p>
+  </footer>
+
+</body>
+</html>
