@@ -21,14 +21,14 @@ const mensajeFormulario = document.getElementById('mensaje-formulario');
 const enlacesNav = document.querySelectorAll('.enlace-nav');
 
 async function cargarProductosDesdeAPI() {
-  estadoApi.innerHTML = '<p>Cargando productos desde la API...</p>';
+  estadoApi.innerHTML = '<p>Cargando productos desde el servidor...</p>';
   contenedorProductos.innerHTML = '';
 
   try {
     const respuesta = await fetch('https://dummyjson.com/products?limit=24');
 
     if (!respuesta.ok) {
-      throw new Error(`Error del servidor: ${respuesta.status}`);
+      throw new Error(`Código ${respuesta.status}`);
     }
 
     const datos = await respuesta.json();
@@ -41,10 +41,10 @@ async function cargarProductosDesdeAPI() {
     renderizarTabla(listaProductos.slice(0, 8));
 
   } catch (error) {
-    contadorResultados.textContent = '0 productos mostrados';
+    contadorResultados.textContent = 'Mostrando 0 productos';
     estadoApi.innerHTML = `
       <div class="mensaje-error">
-        <span>No he podido conectar con la API (${error.message}).</span>
+        <span>Error al conectar con la API (${error.message}).</span>
         <button type="button" id="btn-reintentar" class="btn-primario">Reintentar</button>
       </div>
     `;
@@ -56,9 +56,15 @@ async function cargarProductosDesdeAPI() {
 
 function rellenarCategorias(productos) {
   selectCategoria.innerHTML = '<option value="todas">Todas las categorías</option>';
-  const categoriasUnicas = [...new Set(productos.map(item => item.category))];
+  const categoriasUnicas = [];
 
-  categoriasUnicas.forEach(categoria => {
+  productos.forEach((producto) => {
+    if (!categoriasUnicas.includes(producto.category)) {
+      categoriasUnicas.push(producto.category);
+    }
+  });
+
+  categoriasUnicas.forEach((categoria) => {
     const opcion = document.createElement('option');
     opcion.value = categoria;
     opcion.textContent = categoria.charAt(0).toUpperCase() + categoria.slice(1);
@@ -71,25 +77,35 @@ function renderizarTarjetas(productosFiltrados) {
   contadorResultados.textContent = `Mostrando ${productosFiltrados.length} productos`;
 
   if (productosFiltrados.length === 0) {
-    contenedorProductos.innerHTML = '<p>No he encontrado productos con ese filtro.</p>';
+    contenedorProductos.innerHTML = '<p>No se han encontrado productos con ese filtro.</p>';
     return;
   }
 
-  productosFiltrados.forEach(producto => {
+  productosFiltrados.forEach((producto) => {
     const tarjeta = document.createElement('article');
     tarjeta.className = 'tarjeta-producto';
 
-    tarjeta.innerHTML = `
-      <img src="${producto.thumbnail}" alt="Imagen de ${producto.title}" loading="lazy">
-      <span class="etiqueta-categoria">${producto.category}</span>
-      <h3>${producto.title}</h3>
-      <p class="descripcion-corta">${producto.description.slice(0, 85)}...</p>
-      <div class="pie-tarjeta">
-        <span>⭐ ${producto.rating}</span>
-        <span class="precio-producto">${producto.price} €</span>
-      </div>
-    `;
+    const imagen = document.createElement('img');
+    imagen.src = producto.thumbnail;
+    imagen.alt = `Imagen de ${producto.title}`;
+    imagen.loading = 'lazy';
 
+    const etiqueta = document.createElement('span');
+    etiqueta.className = 'etiqueta-categoria';
+    etiqueta.textContent = producto.category;
+
+    const titulo = document.createElement('h3');
+    titulo.textContent = producto.title;
+
+    const descripcion = document.createElement('p');
+    descripcion.className = 'descripcion-corta';
+    descripcion.textContent = `${producto.description.slice(0, 85)}...`;
+
+    const pie = document.createElement('div');
+    pie.className = 'pie-tarjeta';
+    pie.innerHTML = `<span>⭐ ${producto.rating}</span><span class="precio-producto">${Number(producto.price).toFixed(2)} €</span>`;
+
+    tarjeta.append(imagen, etiqueta, titulo, descripcion, pie);
     contenedorProductos.appendChild(tarjeta);
   });
 }
@@ -97,15 +113,25 @@ function renderizarTarjetas(productosFiltrados) {
 function renderizarTabla(productosTabla) {
   cuerpoTabla.innerHTML = '';
 
-  productosTabla.forEach(producto => {
+  productosTabla.forEach((producto) => {
     const fila = document.createElement('tr');
-    fila.innerHTML = `
-      <td>${producto.title}</td>
-      <td>${producto.category}</td>
-      <td>${producto.rating} / 5</td>
-      <td>${producto.stock} uds.</td>
-      <td>${producto.price} €</td>
-    `;
+
+    const celdaTitulo = document.createElement('td');
+    celdaTitulo.textContent = producto.title;
+
+    const celdaCategoria = document.createElement('td');
+    celdaCategoria.textContent = producto.category;
+
+    const celdaValoracion = document.createElement('td');
+    celdaValoracion.textContent = `${producto.rating} / 5`;
+
+    const celdaStock = document.createElement('td');
+    celdaStock.textContent = `${producto.stock} uds.`;
+
+    const celdaPrecio = document.createElement('td');
+    celdaPrecio.textContent = `${Number(producto.price).toFixed(2)} €`;
+
+    fila.append(celdaTitulo, celdaCategoria, celdaValoracion, celdaStock, celdaPrecio);
     cuerpoTabla.appendChild(fila);
   });
 }
@@ -114,7 +140,7 @@ function aplicarFiltros() {
   const textoBusqueda = inputBuscador.value.toLowerCase().trim();
   const categoriaElegida = selectCategoria.value;
 
-  const resultado = listaProductos.filter(producto => {
+  const resultado = listaProductos.filter((producto) => {
     const coincideTexto = producto.title.toLowerCase().includes(textoBusqueda);
     const coincideCategoria = categoriaElegida === 'todas' || producto.category === categoriaElegida;
     return coincideTexto && coincideCategoria;
@@ -128,13 +154,11 @@ selectCategoria.addEventListener('change', aplicarFiltros);
 
 btnColapsar.addEventListener('click', () => {
   const estaOculto = panelTabla.classList.toggle('oculto');
-  btnColapsar.setAttribute('aria-expanded', String(!estaOculto));
   btnColapsar.textContent = estaOculto ? 'Mostrar Tabla' : 'Ocultar Tabla';
 });
 
 btnTema.addEventListener('click', () => {
   const esOscuro = document.body.classList.toggle('modo-oscuro');
-  btnTema.setAttribute('aria-pressed', String(esOscuro));
   btnTema.textContent = esOscuro ? 'Modo Claro' : 'Modo Oscuro';
 });
 
@@ -152,40 +176,24 @@ btnFuenteMenos.addEventListener('click', () => {
   }
 });
 
-enlacesNav.forEach(enlace => {
+enlacesNav.forEach((enlace) => {
   enlace.addEventListener('click', () => {
-    enlacesNav.forEach(item => item.classList.remove('activo'));
+    enlacesNav.forEach((item) => item.classList.remove('activo'));
     enlace.classList.add('activo');
-  });
-});
-
-const camposFormulario = formularioProducto.querySelectorAll('input, select');
-
-camposFormulario.forEach(campo => {
-  campo.addEventListener('blur', () => {
-    campo.classList.add('tocado');
   });
 });
 
 formularioProducto.addEventListener('submit', (evento) => {
   evento.preventDefault();
 
-  camposFormulario.forEach(campo => campo.classList.add('tocado'));
-
-  if (!formularioProducto.checkValidity()) {
-    mensajeFormulario.style.color = '#C62828';
-    mensajeFormulario.textContent = 'Revisa los campos marcados en rojo antes de enviar.';
-    return;
-  }
-
   const nuevoProducto = {
     id: Date.now(),
     title: document.getElementById('campo-titulo').value.trim(),
     category: document.getElementById('campo-categoria').value,
-    price: Number(document.getElementById('campo-precio').value).toFixed(2),
+    price: Number(document.getElementById('campo-precio').value),
     rating: 5.0,
     stock: 10,
-    description: 'Producto que he añadido desde el formulario de la web.',
+    description: 'Artículo añadido manualmente desde el catálogo web.',
     thumbnail: './assets/logo.svg'
   };
 
@@ -194,11 +202,8 @@ formularioProducto.addEventListener('submit', (evento) => {
   aplicarFiltros();
   renderizarTabla(listaProductos.slice(0, 8));
 
-  mensajeFormulario.style.color = '#2E7D32';
-  mensajeFormulario.textContent = `He añadido "${nuevoProducto.title}" correctamente a la lista.`;
-
+  mensajeFormulario.textContent = `Producto "${nuevoProducto.title}" añadido al catálogo.`;
   formularioProducto.reset();
-  camposFormulario.forEach(campo => campo.classList.remove('tocado'));
 });
 
 cargarProductosDesdeAPI();
