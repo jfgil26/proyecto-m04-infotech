@@ -28,8 +28,8 @@ Aplicación web interactiva desarrollada para la práctica final del módulo de 
 ## 3. Bocetos y Capturas de Pantalla
 
 ### Bocetos previos de diseño
-- **Versión Móvil:** ![Boceto Mobile](./assets/boceto-mobile.jpg)
-- **Versión Escritorio:** ![Boceto Escritorio](./assets/boceto-desktop.jpg)
+- **Versión Móvil:** ![Boceto Mobile](./assets/boceto-mobile.png)
+- **Versión Escritorio:** ![Boceto Escritorio](./assets/boceto-desktop.png)
 
 ### Capturas de la aplicación funcionando
 - **Vista en Escritorio:** ![Captura Escritorio](./assets/captura-escritorio.png)
@@ -38,4 +38,4 @@ Aplicación web interactiva desarrollada para la práctica final del módulo de 
 
 ## 4. Declaración Transparente de IA
 
-Durante el desarrollo de esta práctica he utilizado herramientas de Inteligencia Artificial (Gemini) como apoyo técnico para generar los bocetos iniciales de diseño (`[DIB02]` y `[DIB03]`), estructurar la base del proyecto, resolver dudas de maquetación con CSS Grid y Flexbox, implementar las peticiones asíncronas con `fetch` y `try...catch` en JavaScript y revisar errores de código. Todo el código final, las pruebas en navegador, las capturas y los commits en GitHub han sido revisados, adaptados y desplegados por mí.
+Durante el desarrollo de esta práctica he utilizado herramientas de Inteligencia Artificial (Gemini) como apoyo técnico para estructurar las ideas iniciales de diseño (plasmadas posteriormente en Draw.io), resolver dudas de maquetación con CSS Grid y Flexbox, implementar las peticiones asíncronas con `fetch` y `try...catch` en JavaScript y revisar errores de código. Todo el código final, los bocetos, las pruebas en navegador, las capturas y los commits en GitHub han sido realizados, revisados y desplegados por mí.
