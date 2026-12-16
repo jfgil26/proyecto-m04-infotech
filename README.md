@@ -1,6 +1,6 @@
 # InfoTech Catálogo - Práctica Web M04
 
-En este repositorio he subido mi aplicación web interactiva para la práctica final del módulo de **Lenguajes de Marcas y Sistemas de Gestión de Información (M04)** de 1º de ASIR. Para desarrollar esta página he utilizado únicamente HTML5, CSS3 y JavaScript.
+Aplicación web interactiva desarrollada para la práctica final del módulo de **Lenguajes de Marcas y Sistemas de Gestión de Información (M04)** de 1º de ASIR. El proyecto está construido íntegramente con HTML5, CSS3 y JavaScript Vanilla sin librerías ni frameworks externos.
 
 ## 1. Ficha del Proyecto
 
@@ -21,21 +21,21 @@ En este repositorio he subido mi aplicación web interactiva para la práctica f
 
 ## 2. Qué he realizado en cada apartado
 
-* **Maquetación en HTML5 (`index.html`):** He estructurado toda la página utilizando etiquetas semánticas (`header`, `nav`, `main`, `section`, `article` y `footer`) para que el código esté bien ordenado. Además, he añadido el favicon en la pestaña, rutas relativas para los archivos y un formulario con cuatro campos asociados con sus etiquetas `label` y validación nativa.
-* **Estilos y diseño adaptable (`css/styles.css`):** He seguido el enfoque *Mobile-First* empezando por pantallas de móvil y adaptándolo después a tablet y ordenador con `@media`. He definido los colores, fuentes y espacios dentro de `:root`, he utilizado CSS Grid para las tarjetas y Flexbox para los menús y botones, dejando un tamaño mínimo de 48x48 píxeles para facilitar el uso táctil.
-* **Programación en JavaScript (`js/main.js`):** He implementado la conexión con la API pública de DummyJSON mediante `fetch` usando `async` y `await` dentro de un bloque `try...catch` para controlar errores de red. También he programado el buscador por texto y categoría sin recargar la página, el botón para ocultar o mostrar la tabla y los controles de modo oscuro y tamaño de letra.
+- **Maquetación en HTML5 (`index.html`):** Estructura organizada con etiquetas semánticas (`header`, `nav`, `main`, `section`, `article` y `footer`), favicon en la pestaña, rutas relativas y un formulario de cuatro campos asociados mediante `label` con validación nativa HTML5.
+- **Estilos y diseño adaptable (`css/styles.css`):** Diseño *Mobile-First* escalado a tablet (`768px`) y escritorio (`1024px`) con `@media`, variables globales en `:root`, CSS Grid para la rejilla de tarjetas, Flexbox para cabecera y controles, modo oscuro y áreas táctiles mínimas de 48x48 píxeles.
+- **Programación en JavaScript (`js/main.js`):** Consumo asíncrono de la API pública DummyJSON mediante `fetch` con `async/await` y control de errores con `try...catch`, filtrado dinámico por nombre y categoría sin recargar la página, botón para ocultar/mostrar la tabla y controles de modo oscuro y tamaño de fuente.
 
 ## 3. Bocetos y Capturas de Pantalla
 
 ### Bocetos previos de diseño
-* **Versión Móvil:** ![Boceto Mobile](./assets/boceto-mobile.jpeg)
-* **Versión Escritorio:** ![Boceto Escritorio](./assets/boceto-desktop.jpeg)
+- **Versión Móvil:** ![Boceto Mobile](./assets/boceto-mobile.jpg)
+- **Versión Escritorio:** ![Boceto Escritorio](./assets/boceto-desktop.jpg)
 
 ### Capturas de la aplicación funcionando
-* **Vista en Escritorio:** ![Captura Escritorio](./assets/captura-escritorio.png)
-* **Vista en Modo Oscuro:** ![Captura Modo Oscuro](./assets/captura-oscuro.png)
-* **Vista en Móvil:** ![Captura Móvil](./assets/captura-movil.png)
+- **Vista en Escritorio:** ![Captura Escritorio](./assets/captura-escritorio.png)
+- **Vista en Modo Oscuro:** ![Captura Modo Oscuro](./assets/captura-oscuro.png)
+- **Vista en Móvil:** ![Captura Móvil](./assets/captura-movil.png)
 
 ## 4. Declaración Transparente de IA
 
-Para hacer esta práctica he consultado la herramienta de Inteligencia Artificial Gemini como apoyo cuando me han surgido dudas durante el desarrollo. En concreto, la he utilizado para entender mejor cómo aplicar el diseño *Mobile-First* con CSS Grid, para revisar que los campos de mi formulario tuvieran bien puestas las etiquetas de accesibilidad y tambien la he usado para hacer algunas comprobaciones con los bocetos junto a consultas en internet para los mismos. Todo el código lo he ido probando y subiendo yo mismo paso a paso a mi repositorio de GitHub.
+Durante el desarrollo de esta práctica he utilizado herramientas de Inteligencia Artificial (Gemini) como apoyo técnico para generar los bocetos iniciales de diseño (`[DIB02]` y `[DIB03]`), estructurar la base del proyecto, resolver dudas de maquetación con CSS Grid y Flexbox, implementar las peticiones asíncronas con `fetch` y `try...catch` en JavaScript y revisar errores de código. Todo el código final, las pruebas en navegador, las capturas y los commits en GitHub han sido revisados, adaptados y desplegados por mí.
